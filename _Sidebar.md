@@ -8,15 +8,16 @@
 * [[Code Guidelines]]
 * [[Create Discord server and bot]]
 * [[Setup project locally]]
-* [[Code in the cloud (codespaces)]]
+* [[Flyway guide with solutions to common issues]]
 * Features
   * [[Add a new command]]
     * [[Add days command]]
     * [[Add question command]]
     * [[Adding context commands]]
   * [[Create and use modals]]
-* [[Component IDs]]
 * [[JDA Tips and Tricks]]
+* [[Component IDs]]
+* [[Code in the cloud (codespaces)]]
 * [[Connect SonarLint extension to our SonarCloud]]
 
 #### Project documentation
