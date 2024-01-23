@@ -7,7 +7,7 @@ If you want to join the party, please have a look at:
 * [[Code Guidelines]]
 * [[Create Discord server and bot]]
 * [[Setup project locally]]
-* [[flyway issues]]
+* [[Flyway guide with solutions to common issues]]
 * [[Code in the cloud (codespaces)]]
 * Features
   * [[Add a new command]]
