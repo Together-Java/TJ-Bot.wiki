@@ -14,6 +14,7 @@ If you want to join the party, please have a look at:
     * [[Add question command]]
     * [[Adding context commands]]
   * [[Create and use modals]]
+  * [[Disabling Features]]
 * [[JDA Tips and Tricks]]
 * [[Component IDs]]
 * [[Code in the cloud (codespaces)]]
