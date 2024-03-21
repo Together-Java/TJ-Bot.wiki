@@ -56,12 +56,13 @@ Next up, you want to create your own bot.
 ![enter application name](https://i.imgur.com/pxRTzGc.png)
 ![enter application details](https://i.imgur.com/TvsyJTc.png)
 ![Add Bot](https://i.imgur.com/8jshb9M.png)
-![Confim add bot](https://i.imgur.com/vps9yLt.png)
+![Confirm add bot](https://i.imgur.com/vps9yLt.png)
 ![Token](https://i.imgur.com/l0UZPD3.png)
 ![Enable Intents](https://i.imgur.com/Hi4bkCZ.png)
 ![scopes](https://i.imgur.com/8x6WjDT.png)
-![Bot permissions](https://i.imgur.com/wJaE5dh.png)
-![url](https://i.imgur.com/j7yVKeM.png)
+![Bot permissions](https://github.com/Together-Java/TJ-Bot/assets/88111627/0dc2e9ec-3a84-4fef-ad23-d4f22cf2aadc)
+![url](https://github.com/Together-Java/TJ-Bot/assets/88111627/7879ae7c-abc2-416c-bb11-50039361ef52)
+
 
 ## Add bot to server
 
