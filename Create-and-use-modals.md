@@ -2,17 +2,18 @@
 
 This tutorial shows how to create and use **modals** in commands. That is, a popup message with a form that allows the user to input and submit data.
 
-Please read [[Add a new command]] first.
+Please read \[\[Add a new command]] first.
 
 ## What you will learn
-* create a modal
-* react to a modal being submitted
+
+*   create a modal
+*   react to a modal being submitted
 
 # Tutorial
 
 ## Create a modal
 
-To create a modal, all we need is a way to create [[Component IDs]]. The easiest way to do so is by extending `SlashCommandAdapter` or `BotCommandAdapter`. Alternatively, there is also the helper `ComponentIdInteractor`, which can be used directly.
+To create a modal, all we need is a way to create \[\[Component IDs]]. The easiest way to do so is by extending `SlashCommandAdapter` or `BotCommandAdapter`. Alternatively, there is also the helper `ComponentIdInteractor`, which can be used directly.
 
 We will create a very simple slash command that lets the user submit feedback, which is then logged in the console.
 
@@ -22,6 +23,7 @@ We will create a very simple slash command that lets the user submit feedback, w
 ![log](https://i.imgur.com/7z1IeKE.png)
 
 The core of creating the model would be something like this:
+
 ```java
 TextInput body = TextInput.create("message", "Message", TextInputStyle.PARAGRAPH)
         .setPlaceholder("Put your feedback here")
@@ -53,6 +55,7 @@ public void onModalSubmitted(ModalInteractionEvent event, List<String> args) {
 
 ## Add to features
 ```
+
 Finally, we have to add an instance of the class to the system. We do so in the file `Features.java`:
 
 ```java
@@ -62,6 +65,7 @@ features.add(new SendFeedbackCommand());
 ## Full code
 
 The full code for the class is
+
 ```java
 public final class SendFeedbackCommand extends SlashCommandAdapter {
 

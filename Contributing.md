@@ -8,22 +8,24 @@ Following these guidelines helps to communicate that you respect the time of the
 
 ## Ground Rules
 
-* Create [issues](https://github.com/Together-Java/TJ-Bot/issues) for any major changes and enhancements that you wish to make, as well as for reporting any sort of bugs. For more light-hearted talks, you can use [discussions](https://github.com/Together-Java/TJ-Bot/discussions). Discuss things transparently and get community feedback.
-* Be welcoming to newcomers and encourage diverse new contributors from all backgrounds.
+*   Create [issues](https://github.com/Together-Java/TJ-Bot/issues) for any major changes and enhancements that you wish to make, as well as for reporting any sort of bugs. For more light-hearted talks, you can use [discussions](https://github.com/Together-Java/TJ-Bot/discussions). Discuss things transparently and get community feedback.
+*   Be welcoming to newcomers and encourage diverse new contributors from all backgrounds.
 
 ## Your First Contribution
 
 Unsure where to begin contributing to TJ-Bot? You can start by looking through these labels!
-* [good first issue](https://github.com/Together-Java/TJ-Bot/issues/?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - issues which should only require a few lines of code, and a test or two.
-* [help wanted](https://github.com/Together-Java/TJ-Bot/issues/?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)  - issues which should be a bit more involved than good first issues.
+
+*   [good first issue](https://github.com/Together-Java/TJ-Bot/issues/?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) - issues which should only require a few lines of code, and a test or two.
+*   [help wanted](https://github.com/Together-Java/TJ-Bot/issues/?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)  - issues which should be a bit more involved than good first issues.
 
 Let us know that you intend to work on the issue by commenting on it, and we will assign it to you.
 
 Working on your first Pull Request? You can check these resources:
-* http://makeapullrequest.com/
-* http://www.firsttimersonly.com/
 
-At this point, you're ready to make your changes! Feel free to ask for help; everyone is a beginner at first! :tada: 
+*   http://makeapullrequest.com/
+*   http://www.firsttimersonly.com/
+
+At this point, you're ready to make your changes! Feel free to ask for help; everyone is a beginner at first! :tada:
 
 # Getting started
 
@@ -42,8 +44,9 @@ Now you are ready to do some work!
 Then, you  fork the repository.
 
 The repository has two main branches:
-* `master`, a stable branch mostly used for releases that receives changes only occasionally
-* `develop`, the branch where the active development takes place; receives changes frequently
+
+*   `master`, a stable branch mostly used for releases that receives changes only occasionally
+*   `develop`, the branch where the active development takes place; receives changes frequently
 
 Your work will be based off the `develop` branch.
 
@@ -63,7 +66,7 @@ Each commit name and message should be clear, concise, and informative: Please c
 
 ### Create a pull request
 
-When you are done, you will create a [pull request](https://github.com/Together-Java/TJ-Bot/pulls) to request feedback from the rest of the community. At this point, your code will be automatically tested against our [[code guidelines|Code Guidelines]] (Spotless, SonarCloud, CodeQL, and more).
+When you are done, you will create a [pull request](https://github.com/Together-Java/TJ-Bot/pulls) to request feedback from the rest of the community. At this point, your code will be automatically tested against our \[\[code guidelines|Code Guidelines]] (Spotless, SonarCloud, CodeQL, and more).
 
 Each pull request should be clear, concise, and informative. Please consider checking these resources: [writing a great pull request](https://www.pullrequest.com/blog/writing-a-great-pull-request-description/) and [unwritten guide to pull requests](https://www.atlassian.com/blog/git/written-unwritten-guide-pull-requests).
 
@@ -73,7 +76,7 @@ A pull request should only implement one feature or bugfix. If you want to add o
 
 After you created a PR, automated checks will be run. PR cannot be merged without all tests passing, so make sure to fix all the issues that are found.
 
-Your PR will be reviewed, and after being accepted by at least two members of the community, it will get merged to the `develop` branch! :tada: 
+Your PR will be reviewed, and after being accepted by at least two members of the community, it will get merged to the `develop` branch! :tada:
 
 From there on, it will lead to an automatic re-deployment of the bot on a test environment, where you can test out your changes live.
 
@@ -82,11 +85,12 @@ After a while, the `master` branch will be synced with `develop` again, leading 
 # Tutorials
 
 Make sure to head over to the [Wiki](https://github.com/Together-Java/TJ-Bot/wiki) as a general entry point to the project. It provides lots of tutorials, documentation and other information, for example
-* creating a discord bot and a private server;
-* setting up the project locally;
-* adding your own custom commands;
-* a technology overview;
-* guidance about how to maintain the bot (e.g., VPS, logs, databases, restart).
+
+*   creating a discord bot and a private server;
+*   setting up the project locally;
+*   adding your own custom commands;
+*   a technology overview;
+*   guidance about how to maintain the bot (e.g., VPS, logs, databases, restart).
 
 # Community
 

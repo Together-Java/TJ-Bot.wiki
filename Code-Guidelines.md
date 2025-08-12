@@ -11,14 +11,14 @@ Here is a quick glimpse at how our code usually looks like:
 ## Code style (Spotless)
 
 The style and layout of the code is checked by **Spotless**. Its configuration is based on the commonly used [Google Java Style](https://google.github.io/styleguide/javaguide.html). The exact configuration being used can be found in the project at
-```
-TJ-Bot\meta\formatting\google-style-eclipse.xml
-```
+
+    TJ-Bot\meta\formatting\google-style-eclipse.xml
 
 In order to check your code locally, you can either run **Spotless** or import the style into the formatter of the IDE of your choice. We tested the configuration with:
-* IntelliJ
-* Eclipse
-* Visual Studio Code
+
+*   IntelliJ
+*   Eclipse
+*   Visual Studio Code
 
 ### Run Spotless
 

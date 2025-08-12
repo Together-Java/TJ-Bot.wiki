@@ -11,19 +11,21 @@ Immediate feedback is important, as it increases your productivity. You can see 
 The issue is, even with SonarLint, you might encounter these workflow issues, since SonarLint is not as powerful as SonarCloud and doesn't have all of our rules enabled. So the goal of this tutorial is to mitigate that as much as possible, and connect the local SonarLint extension to the SonarCloud.
 
 ## Prerequisites
-* IDE or code editor supported by SonarLint: [IntelliJ](https://www.jetbrains.com/idea/), [Eclipse](https://eclipseide.org/) or [VSCode](https://code.visualstudio.com/)
-* SonarLint extension. You can find them in marketplaces: [IntelliJ extension](https://plugins.jetbrains.com/plugin/7973-sonarlint), [Eclipse extension](https://marketplace.eclipse.org/search/site/SonarLint) 
+
+*   IDE or code editor supported by SonarLint: [IntelliJ](https://www.jetbrains.com/idea/), [Eclipse](https://eclipseide.org/) or [VSCode](https://code.visualstudio.com/)
+*   SonarLint extension. You can find them in marketplaces: [IntelliJ extension](https://plugins.jetbrains.com/plugin/7973-sonarlint), [Eclipse extension](https://marketplace.eclipse.org/search/site/SonarLint)
 
 ## What you will learn
-* Connect SonarLint to our SonarCloud
+
+*   Connect SonarLint to our SonarCloud
 
 ## Benefits
 
 When SonarLint works in connected mode, it can:
 
-* use the same quality profile (same rules activation, parameters, severity, ...)
-* reuse some settings defined on the server (rule exclusions, analyzer parameters, ...)
-* suppress issues that are marked as Won’t Fix or False Positive on the server
+*   use the same quality profile (same rules activation, parameters, severity, ...)
+*   reuse some settings defined on the server (rule exclusions, analyzer parameters, ...)
+*   suppress issues that are marked as Won’t Fix or False Positive on the server
 
 # Setting up Connected Mode
 
@@ -39,15 +41,15 @@ Go to your SonarCloud [account security settings](https://sonarcloud.io/sessions
 
 ## Quick IntelliJ guide
 
-1. Go to: _File | Settings | Tools | SonarLint_
-2. Click on _+_, or press _Alt + Insert_
-3. Enter connection name, for example 'TJ' and click *Next* (or press *return*)
-4. Enter the token you just created and click *Next* 
-5. Click *'Select another organization..'* and enter `togetherjava`, click *OK* and then *Next*
-6. Click *Next* again if you are happy with notifications settings
-7. Click *Next* once again
-8. Go to: _File | Settings | Tools | SonarLint | Project Settings_
-9. Check _'Bind project to SonarQube / SonarCloud'_
+1.  Go to: *File | Settings | Tools | SonarLint*
+2.  Click on *+*, or press *Alt + Insert*
+3.  Enter connection name, for example 'TJ' and click *Next* (or press *return*)
+4.  Enter the token you just created and click *Next*
+5.  Click *'Select another organization..'* and enter `togetherjava`, click *OK* and then *Next*
+6.  Click *Next* again if you are happy with notifications settings
+7.  Click *Next* once again
+8.  Go to: *File | Settings | Tools | SonarLint | Project Settings*
+9.  Check *'Bind project to SonarQube / SonarCloud'*
 10. Select previously created connection in *'Connection:'* dropdown menu
 11. Click *'Search in list...'* button, and click *OK*; or enter project key manually: `Together-Java_TJ-Bot`
 12. Click *Apply*
@@ -56,8 +58,8 @@ Go to your SonarCloud [account security settings](https://sonarcloud.io/sessions
 
 Follow these official tutorials for your IDE:
 
-* InteliJ - https://github.com/SonarSource/sonarlint-intellij/wiki/Bind-to-SonarQube-or-SonarCloud
+*   InteliJ - https://github.com/SonarSource/sonarlint-intellij/wiki/Bind-to-SonarQube-or-SonarCloud
 
-* Eclipse - https://github.com/SonarSource/sonarlint-eclipse/wiki/Connected-Mode
+*   Eclipse - https://github.com/SonarSource/sonarlint-eclipse/wiki/Connected-Mode
 
-* VSCode - https://github.com/SonarSource/sonarlint-vscode/wiki/Connected-mode
+*   VSCode - https://github.com/SonarSource/sonarlint-vscode/wiki/Connected-mode

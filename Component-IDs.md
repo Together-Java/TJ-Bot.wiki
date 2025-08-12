@@ -2,7 +2,7 @@
 
 Component IDs are, among other things, used to carry information through an event.
 
-For example the user who triggered a slash command or details to the query, which are then stored _"inside"_ a button to retrieve the associated information back when it is clicked. By that, it can be implemented for example that a button can only be clicked by the original message author.
+For example the user who triggered a slash command or details to the query, which are then stored *"inside"* a button to retrieve the associated information back when it is clicked. By that, it can be implemented for example that a button can only be clicked by the original message author.
 
 Component IDs in our system have to follow certain rules, which are explained in detail later.
 
@@ -67,12 +67,15 @@ public final class MyCommand implements SlashCommand {
 ```
 
 After that is done, component IDs can be generated easily as well, for example:
+
 ```java
 componentIdGenerator.generate(new ComponentId(getName(), ...), Lifespan.REGULAR);
 ```
+
 where `...` are the optional arguments you want to pass.
 
 The previous button example would now look like:
+
 ```java
 @Override
 public void onSlashCommand(@NotNull SlashCommandEvent event) {
@@ -93,6 +96,7 @@ public void onSlashCommand(@NotNull SlashCommandEvent event) {
     .queue();
 )
 ```
+
 # Lifespan
 
 Component IDs can have different lifespans. If a component ID has expired, associated events can not be used anymore. For example, a button can not be clicked anymore.
@@ -104,11 +108,12 @@ Note that the lifetime of a component ID is refreshed each time it is used. Henc
 # Details
 
 Technically, for JDA, component IDs could be any text, as long as it is:
-* unique among other components in the event
-* not longer than 100 characters
+
+*   unique among other components in the event
+*   not longer than 100 characters
 
 To overcome those limitations and ease the workflow for users, our API generates component IDs as **UUIDs** (which are unique by default).
 
 In order to attach arbitrary information (that also might be longer than just 100 characters) to the component ID, we store the actual information (the payload) externally in a database instead of stuffing it into the component ID itself. So while the actual component ID is just a UUID, we associate it to the corresponding information in a database.
 
-See [[Component ID Store]] for more details on the underlying system and the implementation.
+See \[\[Component ID Store]] for more details on the underlying system and the implementation.

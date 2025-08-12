@@ -2,11 +2,12 @@
 
 This tutorial shows how to add custom **context command** to the bot. That is, a command that can be selected when **right clicking** an user or message.
 
-Please read [[Add a new command]] first.
+Please read \[\[Add a new command]] first.
 
 ## What you will learn
-* add a custom user context command
-* add a custom message context command
+
+*   add a custom user context command
+*   add a custom message context command
 
 # Tutorial
 
@@ -20,6 +21,7 @@ We will create a very simple command that just greets an user:
 ![greet user](https://i.imgur.com/Wo2QzVC.png)
 
 The code is really simple:
+
 ```java
 public final class HelloUserCommand extends BotCommandAdapter implements UserContextCommand {
 
@@ -33,6 +35,7 @@ public final class HelloUserCommand extends BotCommandAdapter implements UserCon
     }
 }
 ```
+
 Finally, we have to add an instance of the class to the system. We do so in the file `Features.java`:
 
 ```java
@@ -49,6 +52,7 @@ We will create a very simple command that just repeats the given message:
 ![repeat message](https://i.imgur.com/o4NNcP0.png)
 
 The code is very similar:
+
 ```java
 public final class RepeatMessageCommand extends BotCommandAdapter implements MessageContextCommand {
 
@@ -63,6 +67,7 @@ public final class RepeatMessageCommand extends BotCommandAdapter implements Mes
     }
 }
 ```
+
 And we add it to `Features.java` as well:
 
 ```java

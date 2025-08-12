@@ -5,14 +5,15 @@ This tutorial shows how to code and run the project in GitHubs cloud.
 The service is completely free and allows you to get started in just a few seconds.
 
 This approach is an alternative to setting the project up on your local machine, as explained in:
-* [[Setup project locally]]
+
+*   \[\[Setup project locally]]
 
 # Tutorial
 
 ## Create codespace
 
-1. Visit the [landing page](https://github.com/Together-Java/TJ-Bot)
-2. Click on `Code > Create codespace on develop`
+1.  Visit the [landing page](https://github.com/Together-Java/TJ-Bot)
+2.  Click on `Code > Create codespace on develop`
 
 ![create codespace](https://i.imgur.com/Jg5jiXu.png)
 
@@ -37,7 +38,8 @@ The most important setting you have to change is the bot token. This enables the
 You can find the token at the [Discord Developer Portal](https://discord.com/developers/applications).
 
 See the following guide if you still have to create a server and a bot first:
-* [[Create Discord server and bot]]
+
+*   \[\[Create Discord server and bot]]
 
 ![Discord Developer Portal - Bot Token](https://i.imgur.com/IB5W8vZ.png)
 
