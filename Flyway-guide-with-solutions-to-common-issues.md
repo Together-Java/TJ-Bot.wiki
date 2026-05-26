@@ -1,84 +1,43 @@
-## Common Issues
+# Migration
 
-- [Checksum Mismatch](#checksum-mismatch)
-  - [Why this happens](#checksum-mismatch)
-  - [Fixing Checksum Mismatch (Local Only)](#fixing-checksum-mismatch-local-only)
+## Context
 
+Whenever you make changes to state of DB, you have to write a new SQL script in `/resources/db` directory.
 
-## Rule of Thumb
+Let's say you wanna modify an existing table in DB, you write a script `V14__Alter_Help_Thread_Metadata.sql`.
 
-Once a Flyway migration has been applied:
-- Do not edit the SQL file
-- Create a new migration instead
+*Let's ignore commented SQL for now, say first iteration of your script only has first two entries*
+![image](https://github.com/Together-Java/TJ-Bot/assets/61616007/1034a3ac-f7ce-45ca-b9c9-6917f5ef61ab)
 
-## Checksum Mismatch
+when you run the application for first time. Flyway will do the migration, i.e. keep track of that change and verify it stays same.
 
-### Checksum mismatch error in logs
+On successful run of application, it will create a new entry in table `flyway_schema_history` of your local instance of DB.
 
-![image](https://github.com/Together-Java/TJ-Bot/assets/61616007/e01d6cc7-8399-4e4c-8da1-b6b43ef05195)
-
-> TL;DR
-Flyway migrations are immutable once applied. If you modify an already-applied SQL script during local development, Flyway will fail with a checksum mismatch. This guide explains why that happens and how to safely reset your **local DB state**.
-
-Flyway thinks you have changed the existing migration files, why?
-
-When the application is launched for the first time, Flyway applies all migration files and stores their checksums in
-`flyway_schema_history`.
-
-On every subsequent launch, Flyway recalculates the checksum for each migration file and compares it with the stored value
-to ensure that already-applied migrations have not changed.
-
-If you modify an applied migration file and run the application again, Flyway detects the mismatch and fails fast with a
-checksum error.
-
-### flyway_schema_history table after successful migration
 ![image](https://github.com/Together-Java/TJ-Bot/assets/61616007/f47961ce-452f-4a5c-a650-fed924ad4f2f)
+*screenshot of what `flyway_schema_history` table looks like*
 
+Now each time you run your application, it will verify these migrations using `checksum` from this table.
+Any changes made after migration, should be done via seperate script otherwise you run into migration errors.
 
 Now under normal circumstances, once changes are made to production environment you would have to add a new SQL script for any new changes.
 
-During local development, requirements can change frequently.  
-If a migration has not yet been **merged or deployed**, it is reasonable to update the same migration file instead of creating
-multiple incremental migrations on a single branch.
+But during development, requirements change frequently. Now you wanna add a new column in your newly created table. so you now add a couple in same SQL script.
 
+![image](https://github.com/Together-Java/TJ-Bot/assets/61616007/8afb7019-ffb2-4dfd-9654-be7b377f0135)
 
-### Initially applied migration file
+*Notice new entries altering state of table*
 
-<img width="777" height="181" alt="image" src="https://github.com/user-attachments/assets/83bb27d8-52e5-4c65-9e22-cb220f564ed4" />
+Now if you try and run the application, flyway will throw migration error and you won't be able to run the application.
 
-### Newly added changes in same migration file
+![image](https://github.com/Together-Java/TJ-Bot/assets/61616007/e01d6cc7-8399-4e4c-8da1-b6b43ef05195)
 
-<img width="918" height="282" alt="image" src="https://github.com/user-attachments/assets/85a0b165-8807-43db-80ab-dfabb14a75d3" />
+*Error message in logs should look like this*
 
+## Solution
 
-## Fixing Checksum Mismatch (Local Only)
-
-> Important  
-> The steps in this guide are **ONLY for local development**.  
-> Never delete entries from `flyway_schema_history` in production databases.
-
-* change directory to your application folder from root of project
-
-    `cd /application/`
-
-* you should see the database file
-    <img width="1313" height="62" alt="image" src="https://github.com/user-attachments/assets/44086a62-0d51-4628-9fa9-7308f4561d1f" />
-
-* use sqlite3 to open interactive shell
-    `sqlite3 <database_file_name>.db`
-
-* check flyway_schema table
-
-    `SELECT * FROM flyway_schema_history`
-
-* Drop the problematic schema(script that you added during local development)
-
-    `DELETE FROM flyway_schema_history WHERE version = <VERSION_NUMBER_OF_APPLIED_SCHEMA>`
-
-
-> NOTE  
-> At this point, Flyway no longer knows that the migration was applied, but the database schema still reflects those changes.
-> You must manually drop any tables or columns introduced by that migration to fully revert the database state.
-
-
-After this, Flyway will treat the migration as new and apply it again using the updated SQL.
+1.  Open local DB instance, look at table `flyway_schema_history`.
+2.  Note down the version of last entry(should have name of your sql script).
+3.  Run this sql command in console for local DB, `delete from flyway_schema_history where version = 'VERSION_NUMBER_HERE';`.
+4.  Now drop the table/columns that are added via your new sql script using that DB console.
+5.  Once you revert back to old state of DB, it's safe to rewrite new SQL script with all the statements.
+6.  Run application, now it will create new entry `flyway_schema_history` and you should be able to run application.
